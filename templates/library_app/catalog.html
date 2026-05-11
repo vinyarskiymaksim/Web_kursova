@@ -1,0 +1,33 @@
+{% extends 'library_app/base.html' %}
+{% block content %}
+<h1 class="serif text-4xl mb-8 text-center italic">Каталог бібліотеки</h1>
+
+<form method="GET" action="{% url 'catalog' %}" class="mb-10 flex justify-center">
+    <input type="text" name="q" value="{{ query|default:'' }}" 
+           placeholder="Шукати за назвою або автором..." 
+           class="w-full max-w-xl p-3 border border-stone-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-stone-500">
+    <button type="submit" class="bg-stone-800 text-white px-6 py-3 rounded-r-lg hover:bg-stone-700 transition">Пошук</button>
+</form>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    {% for book in books %}
+    <div class="bg-white border border-stone-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition">
+        <div class="h-64 bg-stone-200 flex items-center justify-center">
+            <span class="text-stone-400 italic">Обкладинка</span>
+        </div>
+        <div class="p-4">
+            <h3 class="serif font-bold text-lg leading-tight">{{ book.title }}</h3>
+            <p class="text-stone-600 text-sm mb-4">{{ book.author }}</p>
+            <a href="{% url 'book_detail' book.id %}" class="text-stone-800 font-semibold hover:underline">Детальніше →</a>
+
+            <a href="{% url 'add_to_shelf' book.id %}" 
+               class="block mt-2 text-center bg-stone-800 text-white py-2 rounded hover:bg-stone-700 transition">
+               + На полицю
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center col-span-full text-stone-500">За вашим запитом книг не знайдено.</p>
+    {% endfor %}
+</div>
+{% endblock %}

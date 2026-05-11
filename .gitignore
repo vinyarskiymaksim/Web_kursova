@@ -1,0 +1,15 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Системный мусор Python
+__pycache__/
+*.pyc
+
+# Файлы базы данных SQLite (если остались)
+db.sqlite3
+
+# Файлы сред IDE (например, VS Code или PyCharm)
+.idea/
+.vscode/

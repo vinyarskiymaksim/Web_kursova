@@ -1,0 +1,68 @@
+{% extends 'library_app/base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-6 max-w-5xl">
+    
+    <div class="text-center mb-10 border-b border-stone-200 pb-6">
+        <h1 class="serif text-4xl mb-2 text-center italic font-bold text-stone-900">Обговорення Клубу</h1>
+        <p class="text-stone-500">Читаємо разом, обговорюємо разом</p>
+    </div>
+
+    {% if book %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div class="lg:col-span-1">
+            <div class="bg-stone-100 rounded-lg p-6 border border-stone-200 sticky top-6 shadow-sm">
+                <span class="bg-stone-800 text-white text-xs font-bold uppercase px-3 py-1 rounded tracking-wider mb-4 inline-block">Активна книга</span>
+                <h2 class="serif text-2xl font-bold text-stone-900 mb-2 leading-tight">{{ book.title }}</h2>
+                <p class="text-stone-700 text-sm mb-6">Автор: <span class="font-semibold">{{ book.author }}</span></p>
+                <p class="text-sm text-stone-500 italic">Долучайтеся до обговорення! Діліться думками в процесі читання.</p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2">
+            {% if user.is_authenticated %}
+            <div class="bg-white rounded-lg shadow-sm border border-stone-200 p-6 mb-8">
+                <form method="POST" action="{% url 'club_book' %}">
+                    {% csrf_token %}
+                    <textarea name="text" rows="3" required placeholder="Напишіть свою думку про прочитані розділи..." 
+                        class="w-full text-stone-700 border border-stone-300 rounded p-3 focus:outline-none focus:ring-2 focus:ring-stone-500 mb-4"></textarea>
+                    <div class="flex justify-end">
+                        <button type="submit" class="bg-stone-800 text-white px-6 py-2 rounded hover:bg-stone-700 transition">
+                            Надіслати
+                        </button>
+                    </div>
+                </form>
+            </div>
+            {% else %}
+            <div class="bg-stone-100 rounded-lg p-6 mb-8 text-center border border-stone-200">
+                <p class="text-stone-600">Тільки авторизовані учасники клубу можуть залишати коментарі.</p>
+                <a href="{% url 'login' %}" class="text-stone-900 font-bold hover:underline mt-2 inline-block">Увійти в акаунт →</a>
+            </div>
+            {% endif %}
+
+            <div class="space-y-6">
+                <h3 class="serif text-xl font-bold text-stone-900 border-b border-stone-200 pb-2">Думки читачів</h3>
+                
+                {% for comment in comments %}
+                <div class="bg-white rounded-lg p-5 border border-stone-200 shadow-sm">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="font-bold text-stone-900">{{ comment.user.username }}</span>
+                        <span class="text-xs text-stone-400">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                    </div>
+                    <p class="text-stone-700 leading-relaxed">{{ comment.content }}</p>
+                </div>
+                {% empty %}
+                <p class="text-stone-500 italic text-center py-6">Обговорення ще не почалося. Будьте першим!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-20">
+        <p class="text-2xl text-stone-500 serif italic mb-4">Наразі немає активної книги для обговорення.</p>
+        <p class="text-stone-400">Адміністратор клубу незабаром додасть нову книгу.</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

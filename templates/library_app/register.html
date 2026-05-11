@@ -1,0 +1,65 @@
+{% extends 'library_app/base.html' %}
+{% block content %}
+
+<style>
+    .django-form p {
+        margin-bottom: 1.25rem;
+    }
+    .django-form label {
+        display: block;
+        font-weight: 600;
+        color: #292524; /* stone-900 */
+        margin-bottom: 0.5rem;
+    }
+    .django-form input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d6d3d1; /* stone-300 */
+        border-radius: 0.375rem;
+        background-color: #fafaf9; /* stone-50 */
+        color: #292524;
+        transition: all 0.2s;
+    }
+    .django-form input:focus {
+        outline: none;
+        border-color: #78716c; /* stone-500 */
+        box-shadow: 0 0 0 2px rgba(120, 113, 108, 0.2);
+    }
+    .django-form .helptext {
+        display: block;
+        font-size: 0.75rem;
+        color: #78716c; /* stone-500 */
+        margin-top: 0.5rem;
+        line-height: 1.4;
+    }
+    .django-form .errorlist {
+        color: #dc2626; /* red-600 */
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        padding-left: 0;
+        list-style: none;
+    }
+</style>
+
+<div class="flex justify-center items-center min-h-[70vh]">
+    <div class="bg-white p-8 rounded-lg shadow-sm border border-stone-200 w-full max-w-md">
+        <h2 class="serif text-3xl mb-6 text-center italic font-bold text-stone-900">Реєстрація</h2>
+        
+        <form method="POST" class="django-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            
+            <button type="submit" class="w-full mt-2 bg-stone-800 text-white font-bold py-3 rounded hover:bg-stone-700 transition">
+                Створити акаунт
+            </button>
+        </form>
+        
+        <div class="mt-6 text-center border-t border-stone-100 pt-4">
+            <p class="text-sm text-stone-600">Вже маєте акаунт? 
+                <a href="{% url 'login' %}" class="text-stone-900 font-bold hover:underline">Увійти</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

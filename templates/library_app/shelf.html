@@ -1,0 +1,52 @@
+{% extends 'library_app/base.html' %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-6">
+    <h1 class="serif text-4xl mb-8 text-center italic font-bold text-stone-900 border-b border-stone-200 pb-4">
+        Моя особиста полиця
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {% for item in shelf_items %}
+        <div class="bg-white border border-stone-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="p-5 flex-grow">
+                <h3 class="serif font-bold text-lg text-stone-900 leading-tight mb-1">{{ item.book.title }}</h3>
+                <p class="text-stone-600 text-sm mb-4">{{ item.book.author }}</p>
+                
+                <div class="mt-4 pt-4 border-t border-stone-100 flex flex-col gap-3">
+                    <form action="{% url 'update_status' item.id %}" method="POST" class="m-0">
+                        {% csrf_token %}
+                        <select name="status" onchange="this.form.submit()" 
+                            class="w-full text-sm font-medium rounded border-stone-300 py-1.5 pl-2 pr-8 focus:ring-stone-500 focus:border-stone-500 cursor-pointer
+                            {% if item.status == 'Прочитано' %} bg-green-50 text-green-800 border-green-200
+                            {% elif item.status == 'Читаю' %} bg-blue-50 text-blue-800 border-blue-200
+                            {% else %} bg-stone-50 text-stone-700 border-stone-200 {% endif %}">
+                            <option value="Планую прочитати" {% if item.status == 'Планую прочитати' %}selected{% endif %}>Планую прочитати</option>
+                            <option value="Читаю" {% if item.status == 'Читаю' %}selected{% endif %}>Читаю</option>
+                            <option value="Прочитано" {% if item.status == 'Прочитано' %}selected{% endif %}>Прочитано</option>
+                        </select>
+                    </form>
+
+                    <div class="flex justify-between items-center mt-1">
+                        <a href="{% url 'book_reviews' item.book.id %}" class="text-sm font-semibold text-stone-800 hover:underline">
+                            Відгуки →
+                        </a>
+
+                        <form action="{% url 'remove_from_shelf' item.id %}" method="POST" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="text-xs text-red-500 hover:text-red-700 transition" onclick="return confirm('Ви впевнені, що хочете прибрати цю книгу з полиці?')">
+                                Прибрати
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-12">
+            <p class="text-stone-500">Твоя полиця поки порожня. Перейди в <a href="{% url 'catalog' %}" class="text-stone-800 font-bold hover:underline">Каталог</a>, щоб додати першу книгу!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
