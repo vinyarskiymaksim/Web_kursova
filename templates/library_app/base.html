@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookClub - Бібліотека</title>
 
-    <!-- Підключення шрифтів -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Твоя конфігурація шрифтів -->
+    
     <script>
         tailwind.config = {
             theme: {
@@ -29,7 +29,7 @@
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
     
-    <!-- Навігація (об'єднана з логікою Максима та твоїми URL) -->
+    
     <nav class="bg-stone-800 text-white shadow-md">
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">
             <a href="{% url 'catalog' %}" class="text-2xl font-serif font-bold italic tracking-wide">BookClub</a>
@@ -38,12 +38,12 @@
                 <a href="{% url 'catalog' %}" class="hover:text-stone-300 transition-colors">Каталог</a>
                 
                 {% if user.is_authenticated %}
-                    <!-- Твої робочі посилання -->
+                    
                     <a href="{% url 'club_book' %}" class="hover:text-stone-300 transition-colors">Книга клубу</a>
                     <a href="{% url 'my_shelf' %}" class="hover:text-stone-300 transition-colors">Моя полиця</a>
                     <a href="{% url 'logout' %}" class="bg-stone-700 hover:bg-stone-600 px-4 py-2 rounded transition-colors">Вихід</a>
                 {% else %}
-                    <!-- Авторизація Максима -->
+                    
                     <a href="{% url 'login' %}" class="hover:text-stone-300 transition-colors">Увійти</a>
                     <a href="{% url 'register' %}" class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded transition-colors text-white">Реєстрація</a>
                 {% endif %}
@@ -51,10 +51,10 @@
         </div>
     </nav>
 
-    <!-- Основний контент -->
+    
     <main class="container mx-auto mt-10 px-4 flex-grow">
         
-        <!-- Блок повідомлень Максима -->
+        
         {% if messages %}
         <div class="mb-6">
             {% for message in messages %}
@@ -70,7 +70,7 @@
         
     </main>
 
-    <!-- Твій футер -->
+    
     <footer class="bg-stone-800 text-white py-6 mt-12 border-t border-stone-700">
         <div class="container mx-auto px-4 text-center font-sans text-sm text-stone-400">
             &copy; 2026 BookClub Project. Курсова робота.

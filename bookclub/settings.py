@@ -15,7 +15,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'library_app', # Твій основний додаток
+    'library_app',  # Твій основний додаток
 ]
 
 MIDDLEWARE = [
@@ -49,10 +49,10 @@ TEMPLATES = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'bookclub_db',       
-        'USER': 'root',   
-        'PASSWORD': '',   
-        'HOST': '127.0.0.1', 
+        'NAME': 'bookclub_db',
+        'USER': 'root',
+        'PASSWORD': '14231423Kgk',
+        'HOST': '127.0.0.1',
         'PORT': '3307',
     }
 }
@@ -65,4 +65,3 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
-
