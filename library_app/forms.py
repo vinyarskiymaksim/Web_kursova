@@ -10,5 +10,5 @@ class RegisterForm(UserCreationForm):
     """
     class Meta(UserCreationForm.Meta):
         model = User
-        # Поля, які користувач заповнює власноруч
+
         fields = ("username", "email")
